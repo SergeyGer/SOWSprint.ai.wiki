@@ -94,4 +94,4 @@ Qdrant can be rebuilt from the corpus at any time, so it does not need backing u
 Every one of those was hit and diagnosed during this project's development. The failure
 table exists because the error messages alone do not lead to the fix.
 
-→ [Security](Security.md) · [Testing](Testing.md)
+→ [Security](Security) · [Testing](Testing)
