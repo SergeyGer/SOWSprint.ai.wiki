@@ -2,35 +2,7 @@
 
 Ordered by what unblocks adoption, not by what is most interesting to build.
 
-```mermaid
-flowchart TB
-    subgraph now["Shipped"]
-        N1["Offline-first multi-agent pipeline"]
-        N2["Jurisdiction-aware hybrid RAG"]
-        N3["Self-verifying audit"]
-        N4["Live Jira &amp; Notion provisioning"]
-        N5["Authentication"]
-        N6["Cost observability"]
-    end
-
-    subgraph next["Next — unblocks procurement"]
-        P1["<b>On-premise LLM profile</b><br/>garanteed data boundary"]
-        P2["<b>Evaluation harness</b><br/>measured audit quality"]
-        P3["TLS + RBAC"]
-    end
-
-    subgraph later["Later — depth"]
-        L1["Persistent sessions"]
-        L2["Clause-level revision at scale"]
-        L3["Negotiation playbooks"]
-        L4["Multi-tenant"]
-    end
-
-    now --> next --> later
-
-    style P1 fill:#7c2d12,stroke:#ea580c,color:#fed7aa
-    style P2 fill:#7c2d12,stroke:#ea580c,color:#fed7aa
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/roadmap-1.png)
 
 ---
 
@@ -107,18 +79,7 @@ building it twice.
 
 ## How this list is prioritised
 
-```mermaid
-flowchart LR
-    A["Does it unblock<br/>a buyer?"] -->|yes| HIGH["<b>High</b>"]
-    A -->|no| B["Does it make an<br/>existing claim<br/>verifiable?"]
-    B -->|yes| HIGH
-    B -->|no| C["Does it make the<br/>product meaningfully<br/>better?"]
-    C -->|yes| MED["Medium"]
-    C -->|no| LOW["Backlog"]
-
-    style HIGH fill:#7c2d12,stroke:#ea580c,color:#fed7aa
-    style MED fill:#78350f,stroke:#f59e0b,color:#fef3c7
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/roadmap-2.png)
 
 Two tests, in order: **does it unblock adoption**, and **does it make an existing claim
 verifiable**. Features that make the product better without doing either are genuinely

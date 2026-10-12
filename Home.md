@@ -20,19 +20,7 @@ overview.
 
 ## The problem in one diagram
 
-```mermaid
-flowchart LR
-    A["A client sends<br/>a messy brief"] --> B["Someone senior<br/>spends 2–3 days<br/>interpreting it"]
-    B --> C["A Statement of Work<br/>is drafted, reviewed,<br/>argued over, rewritten"]
-    C --> D["A backlog is<br/>written by hand"]
-    D --> E["Work starts<br/>4–6 weeks later"]
-
-    style A fill:#1e293b,stroke:#475569,color:#e2e8f0
-    style B fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style C fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style D fill:#78350f,stroke:#b45309,color:#fef3c7
-    style E fill:#1e293b,stroke:#475569,color:#e2e8f0
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/home-1.png)
 
 Every day spent interpreting a brief is a day not spent delivering, and every ambiguity
 that survives into a signed contract becomes a change request later. The cost is real but
@@ -40,22 +28,7 @@ invisible: it hides in "pre-sales effort" and resurfaces as scope disputes.
 
 ## The same flow, with the platform
 
-```mermaid
-flowchart LR
-    A["Client brief<br/>text or voice note"] --> B["SOWSprint.ai"]
-    B --> C["Statement of Work<br/>jurisdiction-aware<br/>audited"]
-    B --> D["Milestones, epics,<br/>stories with<br/>testable criteria"]
-    B --> E["Jira &amp; Notion<br/>provisioned"]
-    C --> F["Human approves<br/>before anything<br/>is provisioned"]
-    F --> E
-
-    style A fill:#1e293b,stroke:#475569,color:#e2e8f0
-    style B fill:#065f46,stroke:#10b981,color:#d1fae5
-    style C fill:#065f46,stroke:#10b981,color:#d1fae5
-    style D fill:#065f46,stroke:#10b981,color:#d1fae5
-    style E fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style F fill:#78350f,stroke:#f59e0b,color:#fef3c7
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/home-2.png)
 
 **Measured on this build:** 90–210 seconds and roughly **$0.05–0.20** of model spend for a
 complete engagement, against an industry norm of two to three person-days.

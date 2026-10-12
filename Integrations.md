@@ -2,27 +2,7 @@
 
 ## Jira and Notion, with a gate in front
 
-```mermaid
-sequenceDiagram
-    participant U as Reviewer
-    participant A as Agent pipeline
-    participant P as Planner
-    participant J as Jira
-    participant N as Notion
-
-    A->>P: blueprint + contract approved
-    P->>P: build the call plan
-    P->>U: "29 calls planned" — every one listed
-    Note over U: nothing has been sent yet
-    U->>A: approve
-    A->>J: create project
-    A->>J: create epics
-    A->>J: create stories with acceptance criteria
-    A->>N: create page with the deliverables
-    J-->>A: keys and URLs
-    N-->>A: page URL
-    A->>U: "Where the data went" — with links
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/integrations-1.png)
 
 **Dry-run is the default.** Payloads are validated and shown, then discarded. Going live is
 one setting, and the final report states plainly which mode ran:
@@ -35,22 +15,7 @@ not been.
 
 ## What gets created
 
-```mermaid
-flowchart TB
-    PROJ["Jira project<br/>key from the scope title"] --> E1["Epic: Foundation"]
-    PROJ --> E2["Epic: Integration"]
-    PROJ --> E3["Epic: Delivery"]
-    E1 --> S1["Story<br/>+ acceptance criteria<br/>+ story points"]
-    E1 --> S2["Story"]
-    E2 --> S3["Story"]
-
-    PROJ2["Notion page<br/>under the configured parent"] --> C1["Statement of Work"]
-    PROJ2 --> C2["Delivery plan"]
-    PROJ2 --> C3["Quality audit"]
-
-    style PROJ fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style PROJ2 fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/integrations-2.png)
 
 ## Tenant adaptation, learned the hard way
 

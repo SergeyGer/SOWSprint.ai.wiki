@@ -9,17 +9,7 @@ or "what would we save by using a cheaper model here?"
 So every call is priced as it happens, attributed to the node that made it, and shown to the
 user while the run is in progress.
 
-```mermaid
-flowchart LR
-    CALL["LLM call"] --> PRICE["Price book<br/>per-million rates<br/>+ cache rates"]
-    PRICE --> LEDGER["Session ledger<br/>per node"]
-    LEDGER --> BUDGET{"Budget<br/>exceeded?"}
-    BUDGET -->|no| DASH["Live dashboard"]
-    BUDGET -->|yes| HALT["Halt the run<br/>with a reason"]
-
-    style HALT fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style DASH fill:#065f46,stroke:#10b981,color:#d1fae5
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/cost-observability-1.png)
 
 `BudgetExceededError` propagates rather than being swallowed. Hitting a ceiling stops the
 run; it does not silently degrade to a cheaper path, because an unattended spend overrun is
@@ -40,13 +30,7 @@ worse than a stopped engagement.
 
 On a real EU engagement the breakdown is instructive:
 
-```mermaid
-xychart-beta
-    title "Cost by agent (USD, real run)"
-    x-axis ["triage", "architect", "legal", "critic"]
-    y-axis "USD" 0 --> 0.025
-    bar [0.001, 0.007, 0.008, 0.020]
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/cost-observability-2.png)
 
 **The audit costs more than the drafting**, and that is the intended allocation. A false
 positive in the audit costs a full contract rewrite; a slightly cheaper judge is a bad
@@ -75,18 +59,7 @@ The dashboard shows the real number rather than a claim.
 
 Three tiers, because one model for everything is either wasteful or inadequate:
 
-```mermaid
-flowchart TB
-    R["ModelRouter"] --> T1["<b>reasoning</b><br/>drafting, architecture"]
-    R --> T2["<b>critic</b><br/>the audit —<br/>deliberately a different vendor"]
-    R --> T3["<b>fast</b><br/>summaries, rewrites"]
-
-    T1 --> M1["claude-haiku-5-5"]
-    T2 --> M2["gpt-5.1"]
-    T3 --> M3["claude-haiku-5-5"]
-
-    style T2 fill:#7c2d12,stroke:#ea580c,color:#fed7aa
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/cost-observability-3.png)
 
 **Judge independence is a configuration guarantee, not a documentation claim.** A model
 auditing its own output is measurably weaker at catching its own hallucinations, so

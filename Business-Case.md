@@ -9,33 +9,7 @@ manager turns that into a plan.
 
 That work is real, skilled, and almost never billed. It sits in pre-sales.
 
-```mermaid
-flowchart TB
-    subgraph today["How it works today"]
-        direction TB
-        T1["Brief arrives"] --> T2["Solution architect<br/>interprets it<br/><b>4–8 h</b>"]
-        T2 --> T3["Legal reviews<br/>the draft<br/><b>4–16 h</b>"]
-        T3 --> T4["Delivery manager<br/>builds the backlog<br/><b>8–16 h</b>"]
-        T4 --> T5["Revisions after<br/>client feedback<br/><b>4–12 h</b>"]
-    end
-
-    subgraph cost["What it costs"]
-        direction TB
-        C1["<b>20–50 person-hours</b><br/>per engagement"]
-        C2["<b>2–4 weeks</b><br/>before work starts"]
-        C3["Ambiguity that survives<br/>into the signed contract"]
-    end
-
-    today --> cost
-
-    style T2 fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style T3 fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style T4 fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style T5 fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style C1 fill:#78350f,stroke:#b45309,color:#fef3c7
-    style C2 fill:#78350f,stroke:#b45309,color:#fef3c7
-    style C3 fill:#78350f,stroke:#b45309,color:#fef3c7
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/business-case-1.png)
 
 The third cost is the expensive one. A Statement of Work that is silent on data
 protection, or that states a liability cap without defining its carve-outs, does not fail
@@ -44,25 +18,7 @@ moved to another project.
 
 ## What the platform changes
 
-```mermaid
-flowchart LR
-    B["Brief"] --> S["SOWSprint.ai"]
-    S --> W["Statement of Work"]
-    S --> P["Backlog"]
-    S --> A["Audit report"]
-
-    W --> G{"Human<br/>approval"}
-    P --> G
-    A --> G
-    G -->|approved| J["Jira workspace<br/>created"]
-    G -->|approved| N["Notion page<br/>published"]
-    G -->|changes requested| S
-
-    style S fill:#065f46,stroke:#10b981,color:#d1fae5
-    style G fill:#78350f,stroke:#f59e0b,color:#fef3c7
-    style J fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style N fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/business-case-2.png)
 
 | | Manual | SOWSprint.ai |
 | :-- | :-- | :-- |
@@ -97,21 +53,7 @@ copy-paste-from-the-last-contract problem. Those are the two that consume the ti
 
 The platform does not remove legal risk; it moves it earlier, where it is cheap to fix.
 
-```mermaid
-flowchart LR
-    subgraph before["Before: risk accumulates silently"]
-        direction LR
-        B1["Draft"] --> B2["Review"] --> B3["Sign"] --> B4["Delivery"] --> B5["Dispute"]
-    end
-    subgraph after["After: risk surfaces at the gate"]
-        direction LR
-        A1["Draft"] --> A2["<b>Audit</b><br/>findings shown"] --> A3["Human decides"] --> A4["Sign"] --> A5["Delivery"]
-    end
-
-    style B5 fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style A2 fill:#065f46,stroke:#10b981,color:#d1fae5
-    style A3 fill:#78350f,stroke:#f59e0b,color:#fef3c7
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/business-case-3.png)
 
 Findings are named by clause, severity and reasoning, and the human sees them **before**
 approving. The audit is not a rubber stamp: on this build it caught a breach-notification

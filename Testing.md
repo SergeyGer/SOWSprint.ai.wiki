@@ -2,20 +2,7 @@
 
 ## Four layers, each answering a different question
 
-```mermaid
-flowchart TB
-    L1["<b>Unit &amp; integration</b><br/>483 tests · no network · no credentials<br/><i>Does the logic behave as specified?</i>"]
-    L2["<b>Protocol</b><br/>socket.io harness · 12 checks<br/><i>Does the server emit what the UI needs?</i>"]
-    L3["<b>Browser</b><br/>real Chromium · DOM assertions<br/><i>Does a user actually see it?</i>"]
-    L4["<b>End-to-end</b><br/>full engagement · artifacts asserted<br/><i>Does the product work?</i>"]
-
-    L1 --> L2 --> L3 --> L4
-
-    style L1 fill:#065f46,stroke:#10b981,color:#d1fae5
-    style L2 fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style L3 fill:#78350f,stroke:#f59e0b,color:#fef3c7
-    style L4 fill:#7c2d12,stroke:#ea580c,color:#fed7aa
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/testing-1.png)
 
 Layer 3 exists because layer 2 **lied**.
 
@@ -77,17 +64,7 @@ console errors appeared.
 
 ## CI
 
-```mermaid
-flowchart LR
-    PUSH["push to main"] --> T["<b>Tests &amp; lint</b><br/>Python 3.11 + 3.12"]
-    PUSH --> C["<b>CodeQL</b><br/>security-and-quality"]
-    PUSH --> B["<b>Docker build</b><br/>non-root · binds 0.0.0.0"]
-    T --> E["<b>End-to-end</b><br/>offline engagement<br/>artifacts asserted"]
-    E --> A["Upload deliverables"]
-
-    style T fill:#065f46,stroke:#10b981,color:#d1fae5
-    style E fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/testing-2.png)
 
 The end-to-end job asserts the artifacts exist and are non-empty, and that
 `statement_of_work.pdf` **actually starts with `%PDF-`** — a real file, not a renamed

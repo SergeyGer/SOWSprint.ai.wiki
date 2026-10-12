@@ -3,30 +3,7 @@
 Eight stages. Each is a method on `AgentNodes`, each takes and returns typed state, and
 each emits step events the UI renders as they happen.
 
-```mermaid
-flowchart TB
-    T["🔍 <b>Triage</b><br/>reads the brief, extracts scope variables,<br/>flags compliance triggers"]
-    C["❓ <b>Clarify</b><br/>asks only for the variables it could not infer"]
-    A["📐 <b>Architect</b><br/>milestones → epics → stories<br/>with testable acceptance criteria"]
-    L["⚖️ <b>Legal</b><br/>drafts the contract from scope<br/>and retrieved compliance evidence"]
-    R["🛡️ <b>Critic</b><br/>audits the draft, calibrates severity,<br/>verifies its own claims"]
-    P["✋ <b>Approval</b><br/>human gate — nothing provisioned yet"]
-    X["🔧 <b>Tools</b><br/>creates the Jira workspace<br/>and the Notion page"]
-    F["📦 <b>Finalize</b><br/>renders SOW, backlog, audit<br/>PDF · CSV · JSON"]
-
-    T --> C --> A --> L --> R --> P --> X --> F
-    R -.->|"audit failed"| L
-    C -.->|"insufficient answers"| T
-
-    style T fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style C fill:#78350f,stroke:#f59e0b,color:#fef3c7
-    style A fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style L fill:#065f46,stroke:#10b981,color:#d1fae5
-    style R fill:#7c2d12,stroke:#ea580c,color:#fed7aa
-    style P fill:#78350f,stroke:#f59e0b,color:#fef3c7
-    style X fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style F fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/agent-pipeline-1.png)
 
 ---
 
@@ -90,25 +67,7 @@ configuration deliberately splits them.
 The Critic is where most of the engineering effort went, because a judge that is wrong in
 either direction is worse than no judge:
 
-```mermaid
-flowchart TB
-    RAW["Judge returns verdict<br/>+ findings + score"]
-    CAL["<b>1. Calibrate severity</b><br/>category decides blocking,<br/>not the model's own label"]
-    VER["<b>2. Verify claims</b><br/>cross-check every 'missing clause'<br/>against the document"]
-    RC["<b>3. Recompute</b><br/>if anything was dismissed,<br/>recompute score and verdict"]
-    DE{"<b>4. Degraded?</b><br/>did the judge fall back<br/>to the offline engine?"}
-    WARN["Mark the verdict unreliable<br/>and say so in the UI"]
-    OUT["Verdict stands"]
-
-    RAW --> CAL --> VER --> RC --> DE
-    DE -->|yes| WARN
-    DE -->|no| OUT
-
-    style CAL fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style VER fill:#065f46,stroke:#10b981,color:#d1fae5
-    style RC fill:#065f46,stroke:#10b981,color:#d1fae5
-    style WARN fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/agent-pipeline-2.png)
 
 Each step exists because of a specific observed failure. They are documented in
 [Quality assurance](Quality-Assurance.md), including the one where a judge reported eleven
@@ -147,13 +106,7 @@ and the report states plainly which mode ran.
 
 Measured on a real EU engagement, Claude Haiku drafting and GPT-5.1 auditing:
 
-```mermaid
-xychart-beta
-    title "Model spend by stage (USD, illustrative run)"
-    x-axis ["triage", "architect", "legal", "critic"]
-    y-axis "USD" 0 --> 0.09
-    bar [0.001, 0.007, 0.008, 0.02]
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/agent-pipeline-3.png)
 
 Two things are worth noting from the real numbers rather than the illustration:
 

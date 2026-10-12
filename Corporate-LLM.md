@@ -21,39 +21,7 @@ building, and whether the platform helps them do so.
 
 ## Design
 
-```mermaid
-flowchart TB
-    subgraph onprem["Customer network — no egress"]
-        direction TB
-        UI["Chainlit UI"]
-        G["LangGraph pipeline"]
-        LLM["<b>On-premise LLM</b><br/>vLLM · Ollama · TGI"]
-        EMB["<b>On-premise embeddings</b><br/>BGE-M3 · E5"]
-        RR["<b>On-premise reranker</b><br/>BGE via TEI"]
-        QD[("Qdrant<br/>on-premise")]
-        GPU["GPU nodes"]
-    end
-
-    subgraph egress["Blocked at the network boundary"]
-        direction TB
-        X1["api.anthropic.com"]
-        X2["api.openai.com"]
-        X3["api.cohere.com"]
-    end
-
-    UI --> G
-    G --> LLM
-    G --> EMB
-    G --> RR
-    G --> QD
-    LLM --> GPU
-    EMB --> GPU
-    RR --> GPU
-    G -.->|"denied by policy"| egress
-
-    style onprem fill:#065f46,stroke:#10b981,color:#d1fae5
-    style egress fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/corporate-llm-1.png)
 
 ### What already exists
 
@@ -98,19 +66,7 @@ The structured logging already emits the events; this adds a tamper-evident expo
 
 **3. A deployment profile that proves isolation**
 
-```mermaid
-flowchart LR
-    subgraph profile["air-gapped profile"]
-        direction TB
-        P1["docker-compose.airgap.yml"]
-        P2["Network policy:<br/>deny all egress"]
-        P3["Models mounted<br/>from local volume"]
-        P4["Startup assertion:<br/>configuration makes<br/>no cloud call"]
-    end
-    P1 --> P2 --> P3 --> P4
-
-    style profile fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/corporate-llm-2.png)
 
 The startup assertion matters most: on boot, the platform verifies that the resolved
 configuration contains no cloud provider and **refuses to start** otherwise. An operator

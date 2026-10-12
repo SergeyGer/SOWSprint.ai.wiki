@@ -2,71 +2,13 @@
 
 ## System overview
 
-```mermaid
-flowchart TB
-    subgraph client["Client"]
-        PHONE["📱 Phone<br/>voice capture"]
-        DESK["💻 Desktop<br/>browser"]
-    end
-
-    subgraph app["Application container"]
-        direction TB
-        UI["Chainlit UI<br/>socket.io + audio<br/>authentication"]
-        GRAPH["LangGraph state machine<br/>Triage → Clarify → Architect<br/>→ Legal → Critic → Approval → Tools"]
-        LLM["Provider adapters<br/>Anthropic · OpenAI · Groq<br/>Ollama · deterministic offline"]
-        RAG["Retrieval pipeline<br/>hybrid dense + BM25 → RRF → rerank"]
-        TOOLS["Tool connectors<br/>Jira · Notion<br/>dry-run capable"]
-        TEL["Telemetry<br/>pricing · budgets<br/>prompt-cache accounting"]
-    end
-
-    subgraph data["Data"]
-        QD[("Qdrant<br/>named vectors<br/>dense + sparse")]
-        ART[("Artifacts<br/>SOW · backlog · audit<br/>PDF · CSV · JSON")]
-    end
-
-    subgraph cloud["External"]
-        ANTH["Anthropic API"]
-        OAI["OpenAI API"]
-        JR["Jira Cloud"]
-        NO["Notion API"]
-    end
-
-    PHONE --> UI
-    DESK --> UI
-    UI --> GRAPH
-    GRAPH --> LLM
-    GRAPH --> RAG
-    GRAPH --> TOOLS
-    GRAPH --> TEL
-    RAG --> QD
-    GRAPH --> ART
-    LLM --> ANTH
-    LLM --> OAI
-    TOOLS --> JR
-    TOOLS --> NO
-
-    style GRAPH fill:#065f46,stroke:#10b981,color:#d1fae5
-    style RAG fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style LLM fill:#78350f,stroke:#f59e0b,color:#fef3c7
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/architecture-1.png)
 
 ## The single most important design decision
 
 **Everything runs offline, and the cloud is an upgrade rather than a dependency.**
 
-```mermaid
-flowchart LR
-    START["Resolve provider"] --> Q{"Any cloud<br/>credential?"}
-    Q -->|yes| CLOUD["Cloud provider<br/>higher quality audit"]
-    Q -->|no| OFFLINE["Deterministic<br/>rule-based engine"]
-
-    CLOUD -.->|"LLMError<br/>after retries"| OFFLINE
-    OFFLINE --> OUT["Same graph<br/>same artefacts<br/>same schema"]
-    CLOUD --> OUT
-
-    style OFFLINE fill:#065f46,stroke:#10b981,color:#d1fae5
-    style CLOUD fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/architecture-2.png)
 
 This is not a demo mode bolted on afterwards. It is the reason:
 
@@ -89,22 +31,7 @@ detects and reports that rather than presenting it as a verdict.
 A cyclic `StateGraph`, not a chain. The cycle is the repair loop: a failed audit returns
 the draft to the drafting agent.
 
-```mermaid
-stateDiagram-v2
-    [*] --> triage
-    triage --> clarify: scope INCOMPLETE
-    clarify --> triage: answers received
-    triage --> architect: scope COMPLETE
-    architect --> legal
-    legal --> critic
-    critic --> legal: audit failed<br/>(repair budget remains)
-    critic --> plan_tools: audit passed
-    plan_tools --> approval
-    approval --> tools: approved
-    approval --> [*]: rejected
-    tools --> finalize
-    finalize --> [*]
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/architecture-3.png)
 
 State is a typed dictionary carried through the graph and checkpointed with LangGraph's
 `MemorySaver`, which is what makes human-in-the-loop interrupts resumable: the approval
@@ -116,32 +43,7 @@ through a queue, so the event loop is never blocked by a two-minute run.
 
 ## Layering
 
-```mermaid
-flowchart TB
-    subgraph presentation["Presentation"]
-        APP["app.py<br/>Chainlit callbacks<br/>auth · commands · dashboards"]
-    end
-    subgraph orchestration["Orchestration"]
-        RUNTIME["runtime.py<br/>ScopingSession<br/>streaming · revision"]
-        NODES["nodes.py<br/>one method per agent"]
-        GRAPH2["graph.py<br/>wiring · conditional edges"]
-    end
-    subgraph capability["Capability"]
-        LLMP["llm/<br/>base · factory · adapters<br/>offline engine"]
-        RAGP["rag/<br/>schema · store · retriever<br/>rerank · pipeline"]
-        TOOLP["tools/<br/>registry · planner<br/>jira · notion"]
-    end
-    subgraph foundation["Foundation"]
-        MODELS["models.py<br/>Pydantic contracts"]
-        CONFIG["config.py<br/>settings · capability matrix"]
-        TELE["telemetry/<br/>pricing · tracker"]
-        OBS["observability/<br/>structured logging"]
-    end
-
-    presentation --> orchestration --> capability --> foundation
-
-    style MODELS fill:#7c2d12,stroke:#ea580c,color:#fed7aa
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/architecture-4.png)
 
 **`models.py` is the contract layer**, and it is where the design pays off. Every agent
 input and output is a Pydantic model, so:

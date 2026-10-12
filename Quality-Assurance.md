@@ -27,20 +27,7 @@ run.
 
 So severity is calibrated from the finding's **category** against a policy, and the
 
-```mermaid
-flowchart LR
-    F["Finding<br/>model's severity"] --> P{"Category"}
-    P -->|HALLUCINATION| B["Blocking"]
-    P -->|MISSING_CLAUSE| B
-    P -->|COMMERCIAL_RISK| B
-    P -->|SCOPE_DRIFT| B
-    P -->|"anything else"| A["Advisory<br/>capped at MEDIUM"]
-    B --> V["Verdict"]
-    A --> V
-
-    style B fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style A fill:#065f46,stroke:#10b981,color:#d1fae5
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/quality-assurance-1.png)
 
 Effect measured on the build: an unsupported payment window previously escalated to HIGH,
 forced a full contract rewrite, and left the score unchanged. It is now advisory.
@@ -51,18 +38,7 @@ A `missing_clause` finding is a factual claim, and factual claims are checkable
 deterministically. The document either contains a clause about "governing law" or it does
 not.
 
-```mermaid
-flowchart TB
-    C["missing_clause finding"] --> T["Extract topic terms<br/>'governing law and dispute resolution'"]
-    T --> H{"Terms present in<br/>any clause HEADING?"}
-    H -->|yes| D["Refuted<br/>→ dismissed"]
-    H -->|no| B{"Terms present in the<br/>BODY, with strong<br/>coverage?"}
-    B -->|yes| D
-    B -->|no| K["Confirmed absent<br/>→ blocks"]
-
-    style D fill:#065f46,stroke:#10b981,color:#d1fae5
-    style K fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/quality-assurance-2.png)
 
 A heading match is decisive; a body match requires the terms to be broadly covered, so the
 check does not become a way for real gaps to pass. A genuinely absent clause still blocks —

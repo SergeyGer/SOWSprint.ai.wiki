@@ -6,36 +6,7 @@ The application spends real money on model calls and writes to a customer's Jira
 Notion. It binds `0.0.0.0` so that a phone on the same Wi-Fi can reach it — which is the
 intended way to dictate a brief, and also means **anything else on that network can**.
 
-```mermaid
-flowchart LR
-    subgraph threats["What is being defended against"]
-        T1["Someone on the<br/>network starting<br/>billable runs"]
-        T2["Unauthorised writes<br/>to customer systems"]
-        T3["One user reading<br/>another's transcript<br/>or ledger"]
-        T4["A credential committed<br/>to version control"]
-        T5["A password recovered<br/>from a leaked config"]
-    end
-
-    subgraph controls["Controls"]
-        C1["Authentication<br/>on by default"]
-        C2["Approval gate<br/>+ dry-run default"]
-        C3["Per-account session<br/>namespacing"]
-        C4[".gitignore at any depth<br/>+ secret scanning"]
-        C5["scrypt digests,<br/>never plaintext"]
-    end
-
-    T1 --> C1
-    T2 --> C2
-    T3 --> C3
-    T4 --> C4
-    T5 --> C5
-
-    style C1 fill:#065f46,stroke:#10b981,color:#d1fae5
-    style C2 fill:#065f46,stroke:#10b981,color:#d1fae5
-    style C3 fill:#065f46,stroke:#10b981,color:#d1fae5
-    style C4 fill:#065f46,stroke:#10b981,color:#d1fae5
-    style C5 fill:#065f46,stroke:#10b981,color:#d1fae5
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/security-1.png)
 
 ## Two credential paths
 
@@ -75,20 +46,7 @@ other's transcripts or cost ledgers, and a budget applies per person.
 
 ## Secrets handling
 
-```mermaid
-flowchart TB
-    A["Credential file<br/>.git-token"] --> B{"Ignored?"}
-    B -->|"pattern matches<br/>at ANY depth"| OK["Not committed"]
-    B -->|"exact path only"| BAD["❌ Committed"]
-
-    C["Scan the full history<br/>for key patterns"] --> D{"Any match?"}
-    D -->|no| E["Safe to push"]
-    D -->|yes| F["Investigate before push"]
-
-    style BAD fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style OK fill:#065f46,stroke:#10b981,color:#d1fae5
-    style E fill:#065f46,stroke:#10b981,color:#d1fae5
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/security-2.png)
 
 Two lessons from this project, both learned the hard way:
 

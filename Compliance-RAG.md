@@ -27,20 +27,7 @@ contracts.
 
 ## The retrieval pipeline
 
-```mermaid
-flowchart LR
-    Q["Clause topic<br/>+ jurisdiction"] --> EXP["Query expansion<br/>regime vocabulary"]
-    EXP --> D["<b>Dense</b><br/>semantic similarity<br/>top 120"]
-    EXP --> S["<b>Sparse</b><br/>BM25<br/>top 120"]
-    D --> RRF["<b>Reciprocal Rank Fusion</b><br/>k=60"]
-    S --> RRF
-    RRF --> RR["<b>Rerank</b><br/>cross-encoder or heuristic"]
-    RR --> TOP["Top 12 passages<br/>with citation ids"]
-
-    style D fill:#1e3a8a,stroke:#3b82f6,color:#dbeafe
-    style S fill:#78350f,stroke:#f59e0b,color:#fef3c7
-    style RRF fill:#065f46,stroke:#10b981,color:#d1fae5
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/compliance-rag-1.png)
 
 **Why hybrid.** Dense retrieval finds passages that mean the same thing; BM25 finds passages
 that say the same word. Legal text needs both — "GDPR Article 33" must match literally,
@@ -61,24 +48,7 @@ system works with no additional vendor.
 
 The interesting case is a contract bound by both regimes at once.
 
-```mermaid
-flowchart TB
-    subgraph naiveret["Naive: one blended query"]
-        direction LR
-        NQ["query filtered to<br/>EU + US"] --> NR["results skewed<br/>to the larger corpus"]
-        NR --> NBAD["❌ contract omits<br/>the quieter regime"]
-    end
-
-    subgraph balanced["Implemented: per-regime with interleaving"]
-        direction LR
-        BQ1["query → EU"] --> BM["interleave<br/>round-robin"]
-        BQ2["query → US"] --> BM
-        BM --> BGOOD["✅ 6 EU + 6 US<br/>measured"]
-    end
-
-    style NBAD fill:#7f1d1d,stroke:#b91c1c,color:#fee2e2
-    style BGOOD fill:#065f46,stroke:#10b981,color:#d1fae5
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/compliance-rag-2.png)
 
 Every clause topic is queried against **each** selected regime and the results interleaved,
 so evidence balance is structural rather than hoped for. Measured on this build: a dual
@@ -88,12 +58,7 @@ run returns exactly 6 EU and 6 US passages.
 
 ## Corpus composition
 
-```mermaid
-pie showData
-    title Indexed passages by jurisdiction (615 total)
-    "US — CUAD commercial clauses" : 467
-    "EU — regulatory and guidance" : 34
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/compliance-rag-3.png)
 
 | Source | Passages | Licence | Nature |
 | :-- | --: | :-- | :-- |

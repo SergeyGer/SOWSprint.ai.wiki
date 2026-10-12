@@ -87,36 +87,7 @@ Saying so plainly, because a tool recommended for the wrong job is worse than no
 
 ## Where it fits in the stack
 
-```mermaid
-flowchart TB
-    subgraph upstream["Upstream"]
-        CRM["CRM / opportunity"]
-        BRIEF["Client brief<br/>email, call notes, voice"]
-    end
-
-    subgraph platform["SOWSprint.ai"]
-        direction TB
-        SOW["Statement of Work"]
-        PLAN["Delivery plan"]
-        AUDIT["Compliance audit"]
-    end
-
-    subgraph downstream["Downstream"]
-        JIRA["Jira<br/>delivery workspace"]
-        NOTION["Notion<br/>client-facing document"]
-        CLM["Contract lifecycle<br/>management"]
-        ESIGN["e-signature"]
-    end
-
-    CRM --> BRIEF --> platform
-    platform --> JIRA
-    platform --> NOTION
-    SOW --> CLM --> ESIGN
-
-    style platform fill:#065f46,stroke:#10b981,color:#d1fae5
-    style CLM fill:#1e293b,stroke:#475569,color:#e2e8f0
-    style ESIGN fill:#1e293b,stroke:#475569,color:#e2e8f0
-```
+![Diagram](https://raw.githubusercontent.com/SergeyGer/SOWSprint.ai/main/docs/images/diagrams/who-it-is-for-1.png)
 
 It sits **between** the brief and the delivery tooling. It deliberately does not try to be
 a CRM, a CLM or an e-signature provider — those are mature categories with real products,
