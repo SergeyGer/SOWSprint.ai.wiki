@@ -36,20 +36,27 @@ The synthetic-defect corpus is cheap to build: mechanical injections (remove a m
 clause, corrupt a citation id, break the payment arithmetic) need no legal expertise and
 produce an unambiguous ground truth.
 
-### 3. TLS termination and role-based access control
-The application serves credentials and contracts over plain HTTP and treats every
-authenticated user identically. Both are acceptable for a LAN pilot and neither is
-acceptable for a shared deployment. Roles are already recorded in the account model; they
-are simply not enforced.
+## Later
+
+### 3. TLS termination
+**Role-based access control shipped in 2.1.0.** Four roles — author, approver, admin and
+service — and two rules that matter: an author can never approve their own run, and admin is
+appointed rather than assumed. The decision is recorded against the exact revision it covers.
+
+What remains is transport. The application serves credentials and contracts over plain HTTP,
+which is acceptable on a single host and not acceptable anywhere else. Terminating TLS at a
+reverse proxy is a deployment recipe; shipping it as a supported profile is the work.
 
 ---
 
-## Later
+### 4. Postgres in production
+**Persistence shipped in 2.1.0.** Runs, revisions, decisions, operations and events are stored
+in SQLite, the checkpointer is pluggable, and a run can be reopened by its identifier after a
+restart. Retry after a partial failure reads an operation journal, so a second attempt does
+not create a second epic.
 
-### 4. Persistent sessions
-Sessions live in memory, so a restart loses them. Moving the LangGraph checkpointer to
-Postgres would give resumable engagements, an audit trail of who approved what, and a
-foundation for multi-user deployments.
+What remains is operating it at scale: accepting the Postgres pilot on a real deployment,
+with backup and restore rehearsed rather than described.
 
 ### 5. Clause-level revision at scale
 Locking and targeted edits work. What is missing is a version history across revisions, so
